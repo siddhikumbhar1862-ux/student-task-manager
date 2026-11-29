@@ -1,0 +1,92 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Student Task Report</h2>
+
+    <div class="mb-3 mt-3">
+
+        <a href="/assign_task" class="btn btn-success btn-sm">
+            + Assign Task
+        </a>
+
+        <a href="/add_task" class="btn btn-primary btn-sm">
+            + Add New Task
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped mt-3">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Marks</th>
+                    <th>Maximum Marks</th>
+                    <th>Submission Date</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if student_tasks %}
+
+                    {% for record in student_tasks %}
+
+                    <tr>
+
+                        <td>{{ record.student_task_id }}</td>
+
+                        <td>
+                            {{ record.first_name or '-' }}
+                            {{ record.last_name or '' }}
+                        </td>
+
+                        <td>{{ record.task_name or '-' }}</td>
+
+                        <td>{{ record.submission_status or '-' }}</td>
+
+                        <td>
+                            {{ record.marks_obtained if record.marks_obtained is not none else '-' }}
+                        </td>
+
+                        <td>
+                            {{ record.maximum_marks if record.maximum_marks is not none else '-' }}
+                        </td>
+
+                        <td>{{ record.submission_date or '-' }}</td>
+
+                        <td>{{ record.remarks or '-' }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            No data available
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

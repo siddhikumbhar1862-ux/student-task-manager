@@ -1,0 +1,116 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">Attendance Report</h2>
+
+    <div class="mt-3 mb-3">
+
+        <a href="/attendance" class="btn btn-success btn-sm">
+            + Mark Attendance
+        </a>
+
+        <a href="/add_students/" class="btn btn-primary btn-sm">
+            + Add New Student
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped mt-3">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Attendance Date</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if attendance_record %}
+
+                    {% for record in attendance_record %}
+
+                    <tr>
+
+                        <td>{{ record.attendance_id }}</td>
+
+                        <td>
+                            {{ record.first_name or '-' }}
+                            {{ record.last_name or '' }}
+                        </td>
+
+                        <td>
+                            {{ record.course_name or '-' }}
+                        </td>
+
+                        <td>
+                            {{ record.attendance_date or '-' }}
+                        </td>
+
+                        <td>
+
+                            {% if record.attendance_status == 'Present' %}
+
+                                <span class="badge bg-success">
+                                    Present
+                                </span>
+
+                            {% elif record.attendance_status == 'Absent' %}
+
+                                <span class="badge bg-danger">
+                                    Absent
+                                </span>
+
+                            {% elif record.attendance_status == 'Leave' %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Leave
+                                </span>
+
+                            {% else %}
+
+                                {{ record.attendance_status or '-' }}
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ record.remarks or '-' }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No data available
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

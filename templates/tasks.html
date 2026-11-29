@@ -1,0 +1,86 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Tasks List</h2>
+
+    <div class="mt-3 mb-3">
+
+        <a href="/add_task" class="btn btn-primary btn-sm">
+            + Add New Task
+        </a>
+
+        <a href="/assign_task" class="btn btn-success btn-sm">
+            + Assign Task
+        </a>
+
+        <a href="/student_tasks" class="btn btn-info btn-sm">
+            Student Task Report
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped mt-3">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Task Name</th>
+                    <th>Description</th>
+                    <th>Due Date</th>
+                    <th>Maximum Marks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if tasks %}
+
+                    {% for task in tasks %}
+
+                    <tr>
+
+                        <td>{{ task.task_id }}</td>
+
+                        <td>{{ task.task_name }}</td>
+
+                        <td>
+                            {{ task.task_description or '-' }}
+                        </td>
+
+                        <td>
+                            {{ task.due_date or '-' }}
+                        </td>
+
+                        <td>
+                            {{ task.maximum_marks }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No data available
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Attendance Summary</h2>
+
+    <div class="table-responsive">
+
+        <table
+            id="attendance_summary_table"
+            class="table table-bordered table-striped mt-4"
+        >
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Total Records</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Leave</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if attendance_summary_records %}
+
+                    {% for record in attendance_summary_records %}
+
+                    <tr>
+
+                        <td>{{ record.attendance_date }}</td>
+
+                        <td>{{ record.total_attendance }}</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                {{ record.present_count }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                {{ record.absent_count }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ record.leave_count }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No attendance records available
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/attendance_report" class="btn btn-secondary btn-sm">
+        Back
+    </a>
+
+</div>
+
+{% endblock %}

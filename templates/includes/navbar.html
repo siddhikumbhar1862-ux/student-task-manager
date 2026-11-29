@@ -1,0 +1,81 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/">
+            Student Task Manager
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <div class="navbar-nav ms-auto">
+
+                <a class="nav-link" href="/">
+                    Home
+                </a>
+
+                <a class="nav-link" href="/students">
+                    Students
+                </a>
+
+                <a class="nav-link" href="/add_students/">
+                    Add Student
+                </a>
+
+                <a class="nav-link" href="/attendance">
+                    Mark Attendance
+                </a>
+
+                <a class="nav-link" href="/attendance_report">
+                    Attendance Report
+                </a>
+
+                <a class="nav-link" href="/attendance_summary">
+                    Attendance Summary
+                </a>
+
+                <a class="nav-link" href="/add_task">
+                    Add Task
+                </a>
+
+                <a class="nav-link" href="/tasks">
+                    Tasks
+                </a>
+
+                <a class="nav-link" href="/assign_task">
+                    Assign Task
+                </a>
+
+                <a class="nav-link" href="/student_tasks">
+                    Student Tasks
+                </a>
+
+                <a class="nav-link" href="/performance_report">
+                    Performance Report
+                </a>
+
+                <span class="navbar-text text-white ms-3 me-3">
+                    Welcome, {{ session.get('full_name') }}
+                </span>
+
+                <a class="nav-link text-warning" href="/logout">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
